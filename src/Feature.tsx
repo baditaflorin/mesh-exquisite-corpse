@@ -29,7 +29,7 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
     () => localStorage.getItem(NAME_KEY(config.storagePrefix)) ?? "",
   );
   const [color, setColor] = useState(COLORS[0]!);
-  const [, rerender] = useState(0);
+  const [revision, rerender] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
   const currentStrokeRef = useRef<number[] | null>(null);
@@ -171,7 +171,7 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
       ctx.restore();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [room, phase, myStripIdx, myStripEntry?.strokes.length]);
+  }, [room, revision, phase, myStripIdx, myStripEntry?.strokes.length]);
 
   const getPoint = (ev: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current!;
